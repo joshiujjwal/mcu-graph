@@ -61,7 +61,8 @@ npm test
 
 ## Deployment
 
-Hosted on Vercel as a pure static export — no server, no database, no env vars.
+Hosted on Vercel as a pure static export — no server or database. No environment
+variables are required; optional GA4 tracking is **disabled by default**.
 The GitHub repo is connected, so **pushes to `main` deploy automatically**.
 
 ```bash
@@ -70,6 +71,16 @@ vercel --prod   # manual deploy, if ever needed
 
 `data/raw/` is committed, so the production build never calls an external API and
 cannot fail on rate limits.
+
+### Optional analytics (not activated)
+
+GA4 requires a genuine, project-verified `NEXT_PUBLIC_GA4_MEASUREMENT_ID` at
+build time and only runs on `https://mcu-graph.vercel.app` in production.
+No measurement ID or GA4 Admin settings have been verified. Keep the variable
+unset until stream, account-side collection safeguards, and consent/privacy
+review are complete. See [activation prerequisites and Vercel steps](docs/analytics.md)
+for the collection limitations and required checks; this is not a promise of
+page-view-only collection or zero personal data.
 
 ## How the data is built
 
